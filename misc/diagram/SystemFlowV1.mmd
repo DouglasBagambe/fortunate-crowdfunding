@@ -1,0 +1,174 @@
+---
+config:
+  layout: dagre
+---
+flowchart TD
+    %% Entry Points
+    WEB_START["Web Application Access"] 
+    MOBILE_START["Mobile Application Access"]
+    ADMIN_START["Administrative Access"]
+
+    %% Frontend Layer
+    subgraph FRONTEND["Client Applications"]
+        WEB_APP["Next.js Web App<br/>Dashboard Interface<br/>Investment Portal<br/>Governance Panel"]
+        MOBILE_APP["Flutter Mobile App<br/>Wallet Connection<br/>Project Browser<br/>Investment Interface"]
+    end
+
+    %% Security Layer
+    subgraph SECURITY_LAYER["Security and Routing"]
+        API_GATEWAY["API Gateway<br/>Request Routing<br/>Rate Limiting<br/>Load Distribution"]
+        AUTH_SERVICE["Authentication Service<br/>JWT Token Management<br/>User Verification<br/>Access Control"]
+    end
+
+    %% Core API Layer
+    subgraph CORE_API["Core API Infrastructure"]
+        MAIN_API["Express.js API Server<br/>REST Endpoints<br/>Business Logic<br/>WebSocket Handling"]
+    end
+
+    %% Business Services Layer
+    subgraph BUSINESS_SERVICES["Business Logic Layer"]
+        USER_SERVICE["User Management Service<br/>Profile Operations<br/>KYC Processing<br/>Wallet Integration"]
+        PROJECT_SERVICE["Project Management Service<br/>Project CRUD Operations<br/>Document Handling<br/>Milestone Tracking"]
+        INVESTMENT_SERVICE["Investment Processing Service<br/>Transaction Management<br/>Portfolio Tracking<br/>Asset Management"]
+        GOVERNANCE_SERVICE["DAO Governance Service<br/>Voting Logic<br/>Proposal Management<br/>Treasury Operations"]
+        NOTIFICATION_SERVICE["Notification System<br/>Real-time Updates<br/>Email Processing<br/>Push Notifications"]
+    end
+
+    %% Web3 Integration Layer
+    subgraph WEB3_LAYER["Web3 Integration Layer"]
+        WEB3_INTEGRATION["Web3 Integration Service<br/>RPC Communication<br/>Gas Management<br/>Transaction Broadcasting"]
+        EVENT_MONITORING["Blockchain Event Monitor<br/>Contract Event Listening<br/>State Synchronization<br/>Real-time Updates"]
+    end
+
+    %% Blockchain Layer
+    subgraph BLOCKCHAIN_LAYER["Blockchain Infrastructure"]
+        BLOCKCHAIN_NETWORK["Ethereum Network<br/>Transaction Processing<br/>Event Monitoring<br/>State Management"]
+    end
+
+    %% Smart Contracts Layer
+    subgraph SMART_CONTRACTS["Smart Contract System"]
+        ESCROW_CONTRACT["Escrow Smart Contract<br/>Fund Management<br/>Milestone Validation<br/>Dispute Resolution"]
+        GOVERNANCE_CONTRACT["Governance Smart Contract<br/>DAO Voting Mechanism<br/>Treasury Management<br/>Proposal System"]
+        NFT_CONTRACT["NFT Smart Contract<br/>Investment Representation<br/>Metadata Management<br/>Transfer Logic"]
+        DEALROOM_CONTRACT["Deal Room Smart Contract<br/>Access Control<br/>Private Data Management<br/>Investor Verification"]
+    end
+
+    %% Data Layer
+    subgraph DATA_LAYER["Data Storage Infrastructure"]
+        PRIMARY_DB[("PostgreSQL Database<br/>User Data<br/>Project Information<br/>Transaction Records")]
+        DOCUMENT_DB[("MongoDB Database<br/>Document Storage<br/>Analytics Data<br/>Flexible Schema")]
+        CACHE_STORE[("Redis Cache<br/>Session Management<br/>Performance Cache<br/>Real-time Data")]
+        FILE_STORAGE["IPFS File System<br/>Distributed Storage<br/>Document Hosting<br/>Content Distribution"]
+    end
+
+    %% External Services Layer
+    subgraph EXTERNAL_SERVICES["External Service Integration"]
+        KYC_INTEGRATION["KYC Verification Service<br/>Identity Verification<br/>Compliance Checking"]
+        PAYMENT_PROCESSING["Payment Gateway Integration<br/>Fiat Processing<br/>Currency Conversion"]
+        CRYPTO_SERVICES["Cryptocurrency Services<br/>Exchange API Integration<br/>Price Feed Management<br/>Withdrawal Processing"]
+        EMAIL_SYSTEM["Email Service Integration<br/>Transactional Emails<br/>Communication Management"]
+    end
+
+    %% Infrastructure Layer
+    subgraph INFRASTRUCTURE["Infrastructure and Monitoring"]
+        MONITORING_SYSTEM["Application Monitoring<br/>Performance Metrics<br/>Error Tracking<br/>System Health"]
+        SECURITY_SYSTEM["Security Management<br/>DDoS Protection<br/>Firewall Rules<br/>Audit Logging"]
+        BACKUP_SYSTEM["Backup and Recovery<br/>Data Replication<br/>Disaster Recovery<br/>System Backup"]
+    end
+
+    %% Main Flow Connections (Top to Bottom)
+    WEB_START --> WEB_APP
+    MOBILE_START --> MOBILE_APP
+    ADMIN_START --> WEB_APP
+    
+    WEB_APP --> API_GATEWAY
+    MOBILE_APP --> API_GATEWAY
+    
+    API_GATEWAY --> AUTH_SERVICE
+    AUTH_SERVICE --> MAIN_API
+    
+    MAIN_API --> USER_SERVICE
+    MAIN_API --> PROJECT_SERVICE
+    MAIN_API --> INVESTMENT_SERVICE
+    MAIN_API --> GOVERNANCE_SERVICE
+    MAIN_API --> NOTIFICATION_SERVICE
+    
+    %% Service to Data Connections
+    USER_SERVICE --> PRIMARY_DB
+    USER_SERVICE --> CACHE_STORE
+    
+    PROJECT_SERVICE --> DOCUMENT_DB
+    PROJECT_SERVICE --> FILE_STORAGE
+    
+    INVESTMENT_SERVICE --> PRIMARY_DB
+    INVESTMENT_SERVICE --> CACHE_STORE
+    
+    GOVERNANCE_SERVICE --> PRIMARY_DB
+    GOVERNANCE_SERVICE --> CACHE_STORE
+    
+    NOTIFICATION_SERVICE --> CACHE_STORE
+    
+    %% Web3 Connections
+    MAIN_API --> WEB3_INTEGRATION
+    WEB3_INTEGRATION --> BLOCKCHAIN_NETWORK
+    EVENT_MONITORING --> BLOCKCHAIN_NETWORK
+    
+    BLOCKCHAIN_NETWORK --> ESCROW_CONTRACT
+    BLOCKCHAIN_NETWORK --> GOVERNANCE_CONTRACT
+    BLOCKCHAIN_NETWORK --> NFT_CONTRACT
+    BLOCKCHAIN_NETWORK --> DEALROOM_CONTRACT
+    
+    %% External Service Connections
+    USER_SERVICE --> KYC_INTEGRATION
+    INVESTMENT_SERVICE --> PAYMENT_PROCESSING
+    INVESTMENT_SERVICE --> CRYPTO_SERVICES
+    NOTIFICATION_SERVICE --> EMAIL_SYSTEM
+    
+    %% Smart Contract Interactions
+    GOVERNANCE_SERVICE --> GOVERNANCE_CONTRACT
+    
+    %% Monitoring and Infrastructure
+    MAIN_API --> MONITORING_SYSTEM
+    BLOCKCHAIN_NETWORK --> SECURITY_SYSTEM
+    
+    %% Backup Connections
+    PRIMARY_DB --> BACKUP_SYSTEM
+    DOCUMENT_DB --> BACKUP_SYSTEM
+    FILE_STORAGE --> BACKUP_SYSTEM
+    
+    %% Event-driven Connections (dashed lines for clarity)
+    EVENT_MONITORING -.-> NOTIFICATION_SERVICE
+    NOTIFICATION_SERVICE -.-> WEB_APP
+    NOTIFICATION_SERVICE -.-> MOBILE_APP
+    MONITORING_SYSTEM -.-> NOTIFICATION_SERVICE
+    SECURITY_SYSTEM -.-> NOTIFICATION_SERVICE
+    
+    %% Smart Contract Inter-dependencies
+    ESCROW_CONTRACT -.-> NFT_CONTRACT
+    ESCROW_CONTRACT -.-> GOVERNANCE_CONTRACT
+    GOVERNANCE_CONTRACT -.-> ESCROW_CONTRACT
+    DEALROOM_CONTRACT -.-> NFT_CONTRACT
+
+    %% Styling Classes
+    classDef frontend fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef security fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef api fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef services fill:#e8f5e8,stroke:#388e3c,stroke-width:2px
+    classDef web3 fill:#e0f2f1,stroke:#00796b,stroke-width:2px
+    classDef blockchain fill:#e1f5fe,stroke:#0277bd,stroke-width:2px
+    classDef contracts fill:#f1f8e9,stroke:#689f38,stroke-width:2px
+    classDef data fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    classDef external fill:#fff8e1,stroke:#fbc02d,stroke-width:2px
+    classDef infrastructure fill:#eceff1,stroke:#455a64,stroke-width:2px
+
+    %% Apply Classes
+    class WEB_APP,MOBILE_APP frontend
+    class API_GATEWAY,AUTH_SERVICE security
+    class MAIN_API api
+    class USER_SERVICE,PROJECT_SERVICE,INVESTMENT_SERVICE,GOVERNANCE_SERVICE,NOTIFICATION_SERVICE services
+    class WEB3_INTEGRATION,EVENT_MONITORING web3
+    class BLOCKCHAIN_NETWORK blockchain
+    class ESCROW_CONTRACT,GOVERNANCE_CONTRACT,NFT_CONTRACT,DEALROOM_CONTRACT contracts
+    class PRIMARY_DB,DOCUMENT_DB,CACHE_STORE,FILE_STORAGE data
+    class KYC_INTEGRATION,PAYMENT_PROCESSING,CRYPTO_SERVICES,EMAIL_SYSTEM external
+    class MONITORING_SYSTEM,SECURITY_SYSTEM,BACKUP_SYSTEM infrastructure
